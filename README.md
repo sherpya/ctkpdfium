@@ -155,7 +155,7 @@ this suite (`xvfb-run` on Linux).
 
 ```sh
 uv run python -m unittest discover -s tests -v
-uv run mypy src/ctkpdfium
+uv run ty check src/ctkpdfium
 # Linux without a graphical session:
 xvfb-run -a uv run python -m unittest discover -s tests -v
 ```

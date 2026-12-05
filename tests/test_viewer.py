@@ -180,6 +180,20 @@ class ViewerTests(unittest.TestCase):
             viewer._renderer.thread.join(5)
             self.assertTrue(viewer._renderer.results.empty())
 
+    def test_callback_exception_is_reported_to_root(self):
+        viewer = self.viewer(self.pdf(1))
+        failure = RuntimeError('callback failure')
+
+        def raise_failure():
+            raise failure
+
+        viewer._call(raise_failure)
+        self.assertEqual(len(self.errors), 1)
+        error_type, error, traceback = self.errors.pop()
+        self.assertIs(error_type, RuntimeError)
+        self.assertIs(error, failure)
+        self.assertIsNotNone(traceback)
+
     def test_loading_error_callback(self):
         path = Path(self.tmp.name) / 'invalid.pdf'
         path.write_bytes(b'not a pdf')

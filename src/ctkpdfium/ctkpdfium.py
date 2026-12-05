@@ -8,7 +8,7 @@ import tkinter as tk
 from bisect import bisect_left, bisect_right
 from collections import OrderedDict
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, cast
 
 import customtkinter as ctk
 from PIL import Image, ImageTk
@@ -21,10 +21,11 @@ PageChangeCallback = Callable[[int, int], None]
 
 class CTkPdfiumNavigation(ctk.CTkFrame):
     def __init__(self, viewer: CTkPdfium, *, overlay: bool = True, **kwargs: Any) -> None:
-        defaults = dict(corner_radius=18, border_width=1,
-                        fg_color=('gray92', 'gray16'), border_color=('gray78', 'gray28'))
-        defaults.update(kwargs)
-        super().__init__(viewer.get_container_frame(), **defaults)
+        kwargs.setdefault('corner_radius', 18)
+        kwargs.setdefault('border_width', 1)
+        kwargs.setdefault('fg_color', ('gray92', 'gray16'))
+        kwargs.setdefault('border_color', ('gray78', 'gray28'))
+        super().__init__(viewer.get_container_frame(), **kwargs)
         self._viewer = viewer
         self._page_var = tk.StringVar(self, value=str(viewer.current_page))
         self._previous_button = ctk.CTkButton(self, text='←', width=36, command=viewer.previous_page)
@@ -197,8 +198,9 @@ class CTkPdfium(ctk.CTkFrame):
     def _call(self, callback: Callable[..., Any], *args: Any) -> None:
         try:
             callback(*args)
-        except Exception:
-            self._root().report_callback_exception(*sys.exc_info())
+        except Exception as error:
+            cast(tk.Tk, self.nametowidget('.')).report_callback_exception(
+                type(error), error, error.__traceback__)
 
     def _padding(self) -> float:
         return round(18 * self._get_widget_scaling())
