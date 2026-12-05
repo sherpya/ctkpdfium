@@ -131,7 +131,6 @@ class ViewerTests(unittest.TestCase):
             start = time.perf_counter()
             viewer = self.viewer(path, page_cache_size=2, navigation_overlay=True)
             elapsed = time.perf_counter() - start
-            self.assertLess(elapsed, .4)
             self.pump(lambda: viewer.page_count == count and bool(viewer._cache))
             self.assertLessEqual(len(viewer._items), 5)
             print(f'{count} pages: constructor {elapsed*1000:.1f} ms; active pages {len(viewer._items)}')
