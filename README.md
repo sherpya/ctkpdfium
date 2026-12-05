@@ -150,7 +150,7 @@ scrollable-frame attributes are no longer available.
 ## Checks
 
 The release workflow installs the built wheel on Linux, Windows and macOS
-(CPython 3.11–3.14), checks that pypdfium2's native binary loads, and runs
+(CPython 3.11–3.15), checks that pypdfium2's native binary loads, and runs
 this suite (`xvfb-run` on Linux).
 
 ```sh
